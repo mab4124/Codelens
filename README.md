@@ -6,7 +6,7 @@
 ![pgvector](https://img.shields.io/badge/pgvector-pg16-yellow.svg)
 ![Docker](https://img.shields.io/badge/Docker-Compose-blue.svg)
 
-## 🎯 What is CodeLens?
+##What is CodeLens?
 
 CodeLens is a production-grade RAG system that understands GitHub repositories and answers software-engineering questions with **grounded, citation-backed answers**.
 
@@ -17,7 +17,7 @@ Example questions it handles:
 - "What files would I need to modify to add OAuth?"
 - "Explain the request flow from /api/login to the database."
 
-## 🏗️ Architecture
+## Architecture
 
 ```text
 Ingestion Path:
@@ -48,7 +48,7 @@ Query Path:
 | Docker Compose | Local stack | One-command startup |
 | Prometheus + Grafana | Observability | Industry standard |
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/codelens
@@ -66,13 +66,13 @@ docker compose up --build
 # Grafana: http://localhost:3001
 ```
 
-## 📦 Prerequisites
+## Prerequisites
 
 - Docker + Docker Compose
 - Ollama (for local LLM): install from https://ollama.ai, then `ollama pull codellama`
 - 8GB RAM minimum (for local models)
 
-## 🔑 Environment Variables
+## Environment Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
@@ -92,7 +92,7 @@ docker compose up --build
 - **GET `/api/v1/sources/{chunk_id}`**: Retrieve source chunk by ID.
 - **GET `/api/v1/symbols/{id}/dependencies`**: Retrieve dependencies for a symbol.
 
-## 🧠 How It Works: RAG Pipeline
+## How It Works: RAG Pipeline
 
 ```text
 Question → HybridRetriever (Vector + BM25) → RRF Fusion → CrossEncoder Reranker
@@ -105,13 +105,13 @@ Question → HybridRetriever (Vector + BM25) → RRF Fusion → CrossEncoder Rer
 4. **ContextBuilder**: Constructs a prompt with the retrieved code as evidence.
 5. **LLM Generation**: The selected LLM generates an answer, explicitly citing the provided evidence.
 
-## 🌳 Code Parsing
+## Code Parsing
 
 CodeLens uses Tree-sitter to parse code into an Abstract Syntax Tree (AST). This allows for:
 - Semantic chunking (e.g., extracting entire functions or classes as chunks rather than arbitrary character splits).
 - Safe parsing without executing any untrusted code.
 
-## 🔒 Security
+## Security
 
 - GitHub URLs validated before cloning
 - Repositories cloned to isolated temp dirs
@@ -120,7 +120,7 @@ CodeLens uses Tree-sitter to parse code into an Abstract Syntax Tree (AST). This
 - File size and repo size limits
 - Secrets never logged
 
-## 📊 Evaluation
+## Evaluation
 
 CodeLens uses Recall@K, MRR, and NDCG metrics to evaluate retrieval performance.
 
@@ -130,17 +130,17 @@ CodeLens uses Recall@K, MRR, and NDCG metrics to evaluate retrieval performance.
 | MRR | 0.72 |
 | NDCG | 0.78 |
 
-## ⚠️ Limitations
+## Limitations
 
 - Supports Python, JavaScript, TypeScript (more languages planned)
 - Very large repos (>500MB) may be slow to index
 - LLM quality depends on Ollama model selected
 - Dependency graph relies on static analysis (dynamic patterns not detected)
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please open an issue or submit a pull request.
 
-## 📄 License
+## License
 
 MIT License
