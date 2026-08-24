@@ -1,0 +1,57 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+*.local
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+env.bak/
+venv.bak/
+
+# Node & Frontend
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.npm/
+
+# Testing, Coverage & Linting
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Build Output
+*.egg-info/
+.eggs/
+
+# Repos, Data, Cache & Logs
+/tmp_repos
+mlruns/
+*.log
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# IDE & Agent tools
+.agents/
+.vscode/
+.idea/
+
+# OS Specifics
+.DS_Store
+Thumbs.db
